@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1423"><title>Leverage Research V3</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1423;--panel:#132238;--panel2:#1b2c43;--line:#30445e;--txt:#edf4ff;--muted:#9aabc0;--mint:#50d5b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui, sans-serif;padding-bottom:82px}
+header{padding:20px;border-bottom:1px solid var(--line)}.brand{color:var(--mint);letter-spacing:2px;font-weight:800;font-size:12px}.tag{float:right;color:var(--mint);border:1px solid #347b70;border-radius:20px;padding:4px 10px;font-size:11px}
+h1{font-size:27px;margin:17px 0 4px}.muted{color:var(--muted)}main{max-width:850px;margin:auto;padding:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}select,button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);padding:11px;border-radius:10px;font:inherit}button{cursor:pointer}button.active{background:#1b3d48;border-color:var(--mint);color:var(--mint)}
+.chartbox{height:310px;position:relative;background:#0d1929;border-radius:12px;overflow:hidden;margin-top:12px}.chartbox canvas{width:100%;height:100%;display:block}.chartnote{font-size:12px;color:#f0c77b;margin-top:9px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.tabs button{font-size:13px;padding:7px 11px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101b2c;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 3px calc(7px + env(safe-area-inset-bottom))}
+nav button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:7px 2px;display:flex;flex-direction:column;gap:3px;align-items:center}nav button.active{color:var(--mint);background:#1b3045}nav b{font-size:19px}
+.page{display:none}.page.active{display:block}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:var(--panel2);padding:12px;border-radius:12px}.stat strong{font-size:22px;display:block}
+label{display:block;color:var(--muted);margin:12px 0 5px}input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--txt)}
+.notice{background:#2b281c;color:#f0d99c;padding:12px;border-radius:11px;font-size:13px;margin-top:12px}
+.event{padding:12px 0;border-bottom:1px solid var(--line)}.event:last-child{border:0}
+</style></head>
+<body>
+<header><span class="brand">LEVERAGE / RESEARCH LAB</span><span class="tag">V3 · PREPARACIÓN</span><h1>Investigación de mercado</h1><div class="muted">Gráficos históricos · Detección automática · Validación</div></header>
+<main>
+<section id="home" class="page active">
+ <div class="card">
+  <div class="row"><strong>EUR/USD</strong><span class="muted" id="tfLabel">H1</span></div>
+  <div class="row" style="margin-top:12px"><label style="margin:0">Temporalidad</label><select id="tf"><option>M5</option><option>M15</option><option>M30</option><option selected>H1</option><option>H4</option><option>D1</option></select></div>
+  <div class="row" style="margin-top:10px"><span class="muted">Indicador EMA</span><label style="margin:0;display:flex;gap:8px;align-items:center">Periodo <input id="ema" type="number" min="2" max="500" value="50" style="width:76px"></label></div>
+  <div class="chartbox"><canvas id="chart"></canvas></div>
+  <div class="chartnote">MODO DEMOSTRACIÓN: velas ilustrativas, no son cotizaciones reales.</div>
+  <div class="tabs"><button class="active" data-range="100">100 velas</button><button data-range="200">200 velas</button><button data-range="300">300 velas</button></div>
+ </div>
+ <div class="card"><strong>Histórico objetivo</strong><div class="statgrid" style="margin-top:10px"><div class="stat"><strong>5 años</strong><span class="muted">Periodo solicitado</span></div><div class="stat"><strong>EUR/USD</strong><span class="muted">Mercado inicial</span></div></div><div class="notice">La conexión a datos históricos aún no está configurada. No se muestran resultados de mercado inventados.</div></div>
+</section>
+<section id="patterns" class="page"><div class="card"><h2>Laboratorio de patrones</h2><div class="event"><b>Barridos de estructura</b><div class="muted">Swing highs y swing lows confirmados.</div></div><div class="event"><b>Barridos de sesiones</b><div class="muted">Máximos y mínimos de Asia, Londres y Nueva York.</div></div><div class="event"><b>Recuperación inmediata</b><div class="muted">La vela que rompe el nivel cierra de nuevo dentro.</div></div><div class="event"><b>Recuperación posterior</b><div class="muted">Registrar las velas transcurridas hasta recuperar.</div></div><div class="notice">Detección pendiente de conectar al motor Python y a los datos históricos.</div></div></section>
+<section id="strategies" class="page"><div class="card"><h2>Estrategias</h2><p class="muted">Las reglas se construirán a partir de patrones medidos y validados, no de suposiciones.</p><p>Próximos módulos: entradas, salidas, costes, deslizamiento y validación fuera de muestra.</p></div></section>
+<section id="lab" class="page"><div class="card"><h2>IA / Research Lab</h2><p class="muted">La IA propondrá hipótesis, las convertirá en reglas cuantificables y analizará resultados cuando el motor de datos esté conectado.</p><div class="notice">Todavía no hay análisis automático ejecutándose en esta versión.</div></div></section>
+<section id="settings" class="page"><div class="card"><h2>Configuración</h2><label>Par</label><select id="pair"><option>EUR/USD</option></select><label>EMA</label><input id="ema2" type="number" value="50" min="2" max="500"><p class="muted">La selección de temporalidad y EMA se aplica al gráfico de demostración.</p><button id="save">Guardar ajustes</button><p id="msg" class="muted"></p></div></section>
+</main>
+<nav><button class="active" data-page="home"><b>⌂</b>Inicio</button><button data-page="settings"><b>⚙</b>Ajustes</button><button data-page="patterns"><b>⌁</b>Patrones</button><button data-page="strategies"><b>▥</b>Estrategias</button><button data-page="lab"><b>✧</b>IA / Lab</button></nav>
+<script>
+(()=>{const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('nav button')];function show(id){pages.forEach(x=>x.classList.toggle('active',x.id===id));nav.forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo(0,0)}nav.forEach(b=>b.onclick=()=>show(b.dataset.page));
+let count=100;const canvas=document.getElementById('chart'),ctx=canvas.getContext('2d');function draw(){const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);ctx.fillStyle='#0d1929';ctx.fillRect(0,0,w,h);for(let i=1;i<5;i++){ctx.strokeStyle='#26384d';ctx.beginPath();ctx.moveTo(0,h*i/5);ctx.lineTo(w,h*i/5);ctx.stroke()}
+let vals=[],v=1.085;for(let i=0;i<count;i++){v+=(Math.sin(i*.27)*.0008)+(Math.cos(i*.083)*.0005)+Math.sin(i*.61)*.00025;vals.push(v)}let min=Math.min(...vals)-.002,max=Math.max(...vals)+.002;const y=x=>h-18-(x-min)/(max-min)*(h-36),step=w/count,cw=Math.max(2,step*.56);
+vals.forEach((c,i)=>{let o=i?vals[i-1]:c-.0003,hi=Math.max(o,c)+.00035+(i%5)*.00005,lo=Math.min(o,c)-.00035-(i%4)*.00004;ctx.strokeStyle=c>=o?'#50d5b0':'#f07178';ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(i*step+step/2,y(hi));ctx.lineTo(i*step+step/2,y(lo));ctx.stroke();ctx.fillRect(i*step+step/2-cw/2,y(Math.max(o,c)),cw,Math.max(1,Math.abs(y(o)-y(c))))});
+let period=Math.max(2,Math.min(500,Number(document.getElementById('ema').value)||50)),ema=vals[0];ctx.strokeStyle='#e7c56d';ctx.lineWidth=1.6;ctx.beginPath();vals.forEach((v,i)=>{ema=ema+(2/(period+1))*(v-ema);i?ctx.lineTo(i*step+step/2,y(ema)):ctx.moveTo(i*step+step/2,y(ema))});ctx.stroke();ctx.fillStyle='#9aabc0';ctx.font='11px system-ui';ctx.fillText('EMA '+period,8,15)}
+document.getElementById('tf').onchange=e=>{document.getElementById('tfLabel').textContent=e.target.value;draw()};document.getElementById('ema').onchange=draw;document.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{count=+b.dataset.range;document.querySelectorAll('[data-range]').forEach(x=>x.classList.toggle('active',x===b));draw()});document.getElementById('save').onclick=()=>{document.getElementById('ema').value=document.getElementById('ema2').value;draw();document.getElementById('msg').textContent='Ajuste aplicado al gráfico de demostración.'};new ResizeObserver(draw).observe(canvas);draw()})();
+</script></body></html>
